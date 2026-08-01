@@ -1,0 +1,77 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-semibold" href="#">
+            Sales Website
+        </a>
+    </div>
+</nav>
+
+<div class="container py-4" *ngIf="sale">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Sales Details</h2>
+            <p class="text-muted mb-0">
+                Complete information on the selected sale.
+            </p>
+        </div>
+        <a class="btn btn-outline-secondary" routerLink="/">Back to list</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Sales Information</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2"><strong>Sale N°</strong><br>{{ sale.id }}</p>
+                    <p class="mb-2"><strong>Client</strong><br>{{ sale.customerName }}</p>
+                    <p class="mb-2">
+                        <strong>Payment Type</strong><br>
+                        <span class="badge" [ngClass]="getPaymentTypeBadge(sale.paymentTypeId)">
+                            {{ getPaymentTypeName(sale.paymentTypeId) }}
+                        </span>
+                    </p>
+                    <hr>
+                    <p class="mb-0"><strong>Total</strong><br>
+                        <span class="fs-4 fw-bold text-success">${{ sale.totalAmount | number:'1.2-2' }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Products</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let detail of sale.saleDetails; let i = index">
+                                    <td>{{ i + 1 }}</td>
+                                    <td>{{ detail.productName }}</td>
+                                    <td>{{ detail.quantity }}</td>
+                                    <td>${{ detail.unitPrice | number:'1.2-2' }}</td>
+                                    <td>${{ (detail.quantity * detail.unitPrice) | number:'1.2-2' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="container" style="padding: 20px;">
+  <h2>Lista de Productos</h2>
+
+  <!-- Mensaje de error si la API falla -->
+  <div *ngIf="errorMensaje" style="color: red; margin-bottom: 15px;">
+    {{ errorMensaje }}
+  </div>
+
+  <!-- Tabla o lista de productos -->
+  <div *ngIf="productos.length > 0; else noData">
+    <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+      <thead>
+        <tr style="background-color: #f2f2f2;">
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of productos">
+          <td>{{ p.id }}</td>
+          <td>{{ p.nombre || p.name }}</td>
+          <td>{{ p.precio || p.price }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mensaje si no hay datos o está cargando -->
+  <ng-template #noData>
+    <p *ngIf="!errorMensaje" style="color: #666; font-style: italic;">Cargando datos o no hay registros disponibles...</p>
+  </ng-template>
+</div>

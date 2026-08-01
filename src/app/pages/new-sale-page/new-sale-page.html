@@ -1,0 +1,125 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-semibold" href="#">
+            Sales Website
+        </a>
+    </div>
+</nav>
+
+<form [formGroup]="saleForm" (ngSubmit)="saveSale()">
+<div class="container py-4">
+
+    <div class="mb-4">
+        <h2 class="mb-1">New Sale</h2>
+        <p class="text-secondary mb-0">
+            Complete the information to register a new sale.
+        </p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Sales Information</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Customer Name</label>
+                    <input type="text" class="form-control" formControlName="customerName"
+                        placeholder="Enter the customer's name" autocomplete="off">
+                    <small class="text-danger" *ngIf="saleForm.get('customerName')?.touched && saleForm.get('customerName')?.invalid">
+                        Customer name is required
+                    </small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Payment type</label>
+                    <select class="form-select" formControlName="paymentTypeId">
+                        <option value="" selected disabled>Select a payment type</option>
+                        <option value="1">Cash</option>
+                        <option value="2">Card</option>
+                        <option value="3">Transfer</option>
+                    </select>
+                    <small class="text-danger" *ngIf="saleForm.get('paymentTypeId')?.touched && saleForm.get('paymentTypeId')?.invalid">
+                        Payment type is required
+                    </small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Product Details</h5>
+            <button type="button" class="btn btn-primary btn-sm" (click)="addProduct()">
+                Add Product
+            </button>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product</th>
+                            <th width="140">Quantity</th>
+                            <th width="180">Unit Price</th>
+                            <th width="180">Subtotal</th>
+                            <th width="100">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody formArrayName="products">
+                        <tr *ngFor="let product of products.controls; let i = index" [formGroupName]="i">
+                            <td>
+                                <input type="text" class="form-control" formControlName="productName" placeholder="Product name">
+                            </td>
+                            <td>
+                                <input type="number" class="form-control" formControlName="quantity" min="1">
+                            </td>
+                            <td>
+                                <input type="number" class="form-control" formControlName="unitPrice" min="0" step="0.01">
+                            </td>
+                            <td>
+                                <span class="fw-semibold">
+                                    {{ getSubtotal(i) | number:'1.2-2' }}
+                                </span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeProduct(i)">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="fs-5 fw-semibold">Total:</span>
+                    <span class="fs-4 fw-bold text-success ms-2">
+                        S/ {{ getTotal() | number:'1.2-2' }}
+                    </span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary" routerLink="/">Cancel</a>
+                    <button type="submit" class="btn btn-success">
+                        Save Sale
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</form>

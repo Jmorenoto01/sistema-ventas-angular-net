@@ -1,0 +1,75 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-semibold" href="#">
+            Sales Website
+        </a>
+    </div>
+</nav>
+<div class="container py-4">
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">Sales List</h2>
+            <p class="text-muted mb-0">
+                Check the recorded sales.
+            </p>
+        </div>
+        <a class="btn btn-primary" routerLink="/new">New Sale</a>
+    </div>
+    <!-- Tabla -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Payment type</th>
+                            <th class="text-end">Total</th>
+                            <th width="100" class="text-center">
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let sale of pagedSales">
+                            <td>{{ sale.id }}</td>
+                            <td>{{ sale.customerName }}</td>
+                            <td>{{ sale.date | date:'dd/MM/yyyy' }}</td>
+                            <td>
+                                <span class="badge" [ngClass]="getPaymentTypeBadge(sale.paymentTypeId)">
+                                    {{ getPaymentTypeName(sale.paymentTypeId) }}
+                                </span>
+                            </td>
+                            <td class="text-end fw-semibold">${{ sale.totalAmount | number:'1.2-2' }}</td>
+                            <td class="text-center">
+                                <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/detail', sale.id]">View</a>
+                            </td>
+                        </tr>
+                        <tr *ngIf="pagedSales.length === 0">
+                            <td colspan="6" style="text-align: center">No sales found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- Paginación -->
+    <div class="d-flex justify-content-center mt-4" *ngIf="totalPages > 1">
+        <ul class="pagination pagination-lg">
+            <li class="page-item" [class.disabled]="page === 1">
+                <a class="page-link" (click)="goToPage(page - 1)" style="cursor: pointer;">«</a>
+            </li>
+            <li class="page-item" *ngFor="let p of pagesArray" [class.active]="p === page">
+                <a class="page-link" (click)="goToPage(p)" style="cursor: pointer;">{{ p }}</a>
+            </li>
+            <li class="page-item" [class.disabled]="page === totalPages">
+                <a class="page-link" (click)="goToPage(page + 1)" style="cursor: pointer;">»</a>
+            </li>
+        </ul>
+    </div>
+</div>
